@@ -1,0 +1,53 @@
+# output               source                   profile  entry          defines
+cull                   cull.hlsl                cs       CullCS
+cull_prefix            cull.hlsl                cs       PrefixCS
+cull_compact           cull.hlsl                cs       CompactCS
+hiz_init               hiz.hlsl                 cs       InitCS
+hiz_down               hiz.hlsl                 cs       DownCS
+near_init              hiz.hlsl                 cs       InitCS         NEAREST
+near_down              hiz.hlsl                 cs       DownCS         NEAREST
+scene_vs               scene.hlsl               vs       SceneVS
+scene_clip_vs          scene.hlsl               vs       SceneVS        CLIP_PLANE
+depth_vs               scene.hlsl               vs       DepthVS
+depth_fade_ps          scene.hlsl               ps       DepthFadePS
+gbuffer_ps             scene.hlsl               ps       GBufferPS
+gbuffer_fade_ps        scene.hlsl               ps       GBufferFadePS
+lite_ps                scene.hlsl               ps       LitePS
+lite_clip_ps           scene.hlsl               ps       LitePS         CLIP_PLANE
+holo_ps                scene.hlsl               ps       HoloPS
+holo_main_ps           scene.hlsl               ps       HoloMainPS
+holo_clip_ps           scene.hlsl               ps       HoloPS         CLIP_PLANE
+sky_vs                 skydome.hlsl             vs       SkyVS
+sky_ps                 skydome.hlsl             ps       SkyPS
+light_cluster          light_cluster.hlsl       cs       MainCS
+ao_trace               ao.hlsl                  cs       TraceCS
+ao_blur                ao.hlsl                  cs       BlurCS
+ssr                    ssr.hlsl                 cs       MainCS
+deferred               deferred.hlsl            cs       MainCS
+fog_inject             fog_volume.hlsl          cs       InjectCS
+fog_temporal           fog_volume.hlsl          cs       TemporalCS
+fog_integrate          fog_volume.hlsl          cs       IntegrateCS
+planar_down            reflection_filter.hlsl   cs       PlanarDownCS
+color_down             reflection_filter.hlsl   cs       ColorDownCS
+cube_down              reflection_filter.hlsl   cs       CubeDownCS
+cube_prefilter         reflection_filter.hlsl   cs       PrefilterCS
+sh_project             reflection_filter.hlsl   cs       ShCS
+taa                    taa.hlsl                 cs       MainCS
+exposure_histogram     exposure.hlsl            cs       HistogramCS
+exposure_adapt         exposure.hlsl            cs       AdaptCS
+bloom_down             bloom.hlsl               cs       DownCS
+bloom_up               bloom.hlsl               cs       UpCS
+streak_down            bloom.hlsl               cs       StreakDownCS
+streak_up              bloom.hlsl               cs       StreakUpCS
+hud                    output.hlsl              cs       HudCS          HUD
+tonemap                output.hlsl              cs       ToneCS
+particle_vs            particles.hlsl           vs       MainVS
+particle_ps            particles.hlsl           ps       MainPS
+test_furnace           tests_gpu.hlsl           cs       FurnaceCS
+test_phase             tests_gpu.hlsl           cs       PhaseCS
+test_wet               tests_gpu.hlsl           cs       WetCS
+test_mirror            tests_gpu.hlsl           cs       MirrorCS
+test_rect              tests_gpu.hlsl           cs       RectCS
+test_fog               tests_gpu.hlsl           cs       FogCS
+test_decode            tests_gpu.hlsl           cs       DecodeCS
+test_interior          tests_gpu.hlsl           cs       InteriorCS

@@ -1,0 +1,109 @@
+// Single source of truth for tunables: AE_CVAR(field, "name", default, min, max, "help").
+// Struct members, the ini parser, --dump-cvars and the table in docs/04 are all generated from this list.
+
+// --- Procedural instancing -------------------------------------------------------------------------
+AE_CVAR(instHiZ,             "r.Instancing.HiZ",               1.0f, 0.0f, 1.0f,   "Hi-Z occlusion culling")
+AE_CVAR(instTwoPhase,        "r.Instancing.TwoPhase",          1.0f, 0.0f, 1.0f,   "Re-test phase-1 rejects against the current frame's Hi-Z")
+AE_CVAR(instMinPixels,       "r.Instancing.MinPixels",         2.0f, 0.0f, 32.0f,  "Cull instances whose bounding sphere is smaller than this many pixels")
+AE_CVAR(instLodBias,         "r.Instancing.LodBias",           0.0f, -2.0f, 4.0f,  "Added to the selected LOD (fractional)")
+AE_CVAR(instFadeBand,        "r.Instancing.FadeBand",          0.18f, 0.0f, 0.5f,  "Width of the dithered LOD crossfade, as a fraction of a LOD step")
+AE_CVAR(instDepthPrepass,    "r.Instancing.DepthPrepass",      1.0f, 0.0f, 1.0f,   "Depth-only pass before the G-buffer so the uber pixel shader runs once per pixel")
+AE_CVAR(neonMinPixels,       "r.Neon.MinPixelWidth",           1.25f, 0.0f, 4.0f,  "Tubes never rasterise thinner than this; radiance is scaled down to conserve flux")
+
+// --- Materials and wetness -------------------------------------------------------------------------
+AE_CVAR(pomSteps,            "r.Material.PomMaxSteps",         20.0f, 0.0f, 64.0f, "Parallax occlusion steps at grazing angles (0 disables)")
+AE_CVAR(pomDistance,         "r.Material.PomDistance",         18.0f, 1.0f, 100.0f, "Parallax occlusion fades out by this distance (m)")
+AE_CVAR(wetEnable,           "r.Wet.Enable",                   1.0f, 0.0f, 1.0f,   "Wetness and puddle layer")
+AE_CVAR(wetRipple,           "r.Wet.RippleStrength",           0.55f, 0.0f, 2.0f,  "Rain ripple normal amplitude")
+AE_CVAR(wetRippleFadePx,     "r.Wet.RippleFadePixels",         3.0f, 0.5f, 16.0f,  "Ripple normals fold into roughness once their wavelength is shorter than this many pixels")
+
+// --- Planar reflections ----------------------------------------------------------------------------
+AE_CVAR(planarEnable,        "r.Planar.Enable",                1.0f, 0.0f, 1.0f,   "Planar reflection passes")
+AE_CVAR(planarMaxActive,     "r.Planar.MaxActive",             1.0f, 0.0f, 2.0f,   "Planes rendered per frame")
+AE_CVAR(planarScale,         "r.Planar.ResolutionScale",       0.5f, 0.2f, 1.0f,   "Linear resolution scale relative to the internal resolution")
+AE_CVAR(planarMinScale,      "r.Planar.MinResolutionScale",    0.35f, 0.2f, 1.0f,  "Lower bound used by the GPU-time governor")
+AE_CVAR(planarBudgetMs,      "r.Planar.BudgetMs",              1.6f, 0.1f, 8.0f,   "GPU budget for the reflection pass and its blur; the governor lowers the scale when exceeded and disables both at 2x")
+AE_CVAR(planarMaxDistance,   "r.Planar.MaxDistance",           60.0f, 5.0f, 400.0f, "Planar weight reaches 0 at this distance from the camera (m)")
+AE_CVAR(planarDistanceFade,  "r.Planar.DistanceFade",          20.0f, 0.0f, 100.0f, "Length of the distance fade (m)")
+AE_CVAR(planarEdgeFade,      "r.Planar.EdgeFade",              0.06f, 0.0f, 0.5f,  "Guard band rendered past each screen edge (fraction of the target); the edge fade lives inside it")
+AE_CVAR(planarBoundsFade,    "r.Planar.BoundsFade",            2.0f, 0.0f, 10.0f,  "Fade width around the authored plane rectangle (m)")
+AE_CVAR(planarRoughCutoff,   "r.Planar.RoughnessCutoff",       0.48f, 0.05f, 1.0f, "Planar weight reaches 0 at this roughness")
+AE_CVAR(planarMinCoverage,   "r.Planar.MinCoverage",           0.015f, 0.0f, 1.0f, "Skip planes covering less of the screen than this fraction")
+AE_CVAR(planarMinPixels,     "r.Planar.MinPixels",             5.0f, 0.0f, 64.0f,  "Small-instance cull threshold inside reflection views (px)")
+AE_CVAR(planarLodBias,       "r.Planar.LodBias",               1.0f, 0.0f, 4.0f,   "LOD bias inside reflection views")
+AE_CVAR(planarDrawDistance,  "r.Planar.DrawDistance",          220.0f, 20.0f, 2000.0f, "Instance draw distance inside reflection views (m)")
+AE_CVAR(planarNormalDistort, "r.Planar.NormalDistortion",      1.0f, 0.0f, 2.0f,   "Ripple bending of the reflected ray (1 = physical, 0 = flat mirror)")
+AE_CVAR(planarBlur,          "r.Planar.RoughnessBlur",         1.0f, 0.0f, 4.0f,   "Scale of the roughness/hit-distance to mip mapping")
+
+// --- Screen-space reflections ----------------------------------------------------------------------
+AE_CVAR(ssrEnable,           "r.SSR.Enable",                   1.0f, 0.0f, 1.0f,   "Screen-space reflections (fallback 1)")
+AE_CVAR(ssrSteps,            "r.SSR.Steps",                    64.0f, 8.0f, 256.0f, "Pyramid cells a ray may visit before it gives up")
+AE_CVAR(ssrMaxRoughness,     "r.SSR.MaxRoughness",             0.45f, 0.05f, 1.0f, "Pixels rougher than this go straight to the probe")
+AE_CVAR(ssrThickness,        "r.SSR.Thickness",                0.6f, 0.01f, 5.0f,  "Assumed depth-buffer thickness (m)")
+AE_CVAR(ssrMaxDistance,      "r.SSR.MaxDistance",              180.0f, 1.0f, 500.0f, "Ray length (m)")
+
+// --- Bloom -----------------------------------------------------------------------------------------
+AE_CVAR(bloomEnable,         "r.Bloom.Enable",                 1.0f, 0.0f, 1.0f,   "Bloom")
+AE_CVAR(bloomIntensity,      "r.Bloom.Intensity",              0.085f, 0.0f, 1.0f, "Fraction of thresholded energy scattered into the bloom lobe")
+AE_CVAR(bloomThresholdEV,    "r.Bloom.ThresholdEV",            0.0f, -8.0f, 8.0f,  "Soft threshold in stops relative to display white, after exposure")
+AE_CVAR(bloomKnee,           "r.Bloom.SoftKnee",               0.75f, 0.0f, 1.0f,  "Knee width as a fraction of the threshold")
+AE_CVAR(bloomMips,           "r.Bloom.Mips",                   7.0f, 1.0f, 8.0f,   "Dual-filter chain length")
+AE_CVAR(bloomScatter,        "r.Bloom.Scatter",                0.68f, 0.0f, 1.0f,  "Weight carried from each wider mip during upsample")
+AE_CVAR(bloomKaris,          "r.Bloom.KarisAverage",           1.0f, 0.0f, 1.0f,   "Luminance-weighted first downsample; stops single-pixel flicker")
+AE_CVAR(bloomChromatic,      "r.Bloom.Chromatic",              0.0025f, 0.0f, 0.05f, "Radial RGB dispersion of the upsample (UV units at the screen edge)")
+AE_CVAR(streakIntensity,     "r.Bloom.StreakIntensity",        0.035f, 0.0f, 1.0f, "Anamorphic streak intensity")
+AE_CVAR(streakThresholdEV,   "r.Bloom.StreakThresholdEV",      2.5f, -4.0f, 10.0f, "Streak threshold in stops above display white")
+AE_CVAR(streakMips,          "r.Bloom.StreakMips",             6.0f, 1.0f, 8.0f,   "Horizontal-only chain length; each step doubles the streak")
+
+// --- Exposure and output ---------------------------------------------------------------------------
+AE_CVAR(exposureAuto,        "r.Exposure.Auto",                1.0f, 0.0f, 1.0f,   "Histogram auto exposure")
+AE_CVAR(exposureEV,          "r.Exposure.ManualEV100",         5.5f, -4.0f, 18.0f, "EV100 used when auto exposure is off, and as the start value")
+AE_CVAR(exposureMinEV,       "r.Exposure.MinEV100",            3.5f, -4.0f, 18.0f, "Auto exposure lower clamp")
+AE_CVAR(exposureMaxEV,       "r.Exposure.MaxEV100",            11.0f, -4.0f, 18.0f, "Auto exposure upper clamp")
+AE_CVAR(exposureBias,        "r.Exposure.Bias",                0.0f, -4.0f, 4.0f,  "Exposure compensation (stops)")
+AE_CVAR(hdrOutput,           "r.Output.HDR10",                 0.0f, 0.0f, 1.0f,   "0: sRGB SDR, 1: ST.2084 PQ")
+AE_CVAR(hdrPaperWhite,       "r.Output.PaperWhiteNits",        200.0f, 80.0f, 500.0f, "Diffuse white in HDR10 output")
+AE_CVAR(hdrPeak,             "r.Output.PeakNits",              1000.0f, 400.0f, 10000.0f, "Display peak in HDR10 output")
+AE_CVAR(outputDither,        "r.Output.Dither",                1.0f, 0.0f, 1.0f,   "Triangular blue-noise dither, +-1 code value; dark haze bands without it")
+
+// --- Volumetric fog --------------------------------------------------------------------------------
+AE_CVAR(fogEnable,           "r.Fog.Enable",                   1.0f, 0.0f, 1.0f,   "Froxel volumetric fog")
+AE_CVAR(fogGridX,            "r.Fog.GridX",                    160.0f, 16.0f, 320.0f, "Froxel grid width")
+AE_CVAR(fogGridY,            "r.Fog.GridY",                    90.0f, 9.0f, 180.0f, "Froxel grid height")
+AE_CVAR(fogGridZ,            "r.Fog.GridZ",                    64.0f, 16.0f, 128.0f, "Froxel grid depth slices")
+AE_CVAR(fogNear,             "r.Fog.Near",                     0.5f, 0.05f, 5.0f,  "First slice distance (m)")
+AE_CVAR(fogFar,              "r.Fog.Far",                      220.0f, 20.0f, 1000.0f, "Last slice distance (m); analytic height fog continues beyond")
+AE_CVAR(fogDepthExp,         "r.Fog.DepthDistribution",        3.6f, 0.1f, 8.0f,   "Slice distribution exponent; higher packs slices near the camera")
+AE_CVAR(fogHistory,          "r.Fog.HistoryWeight",            0.93f, 0.0f, 0.99f, "Temporal reprojection weight")
+AE_CVAR(fogClamp,            "r.Fog.HistoryClamp",             1.0f, 0.0f, 1.0f,   "Clamp history to the current 7-tap neighbourhood; stops headlight trails")
+AE_CVAR(fogJitter,           "r.Fog.Jitter",                   1.0f, 0.0f, 1.0f,   "Per-frame sub-froxel jitter")
+AE_CVAR(fogDither,           "r.Fog.Dither",                   1.0f, 0.0f, 2.0f,   "Blue-noise offset at apply time, in froxels; stops banding")
+AE_CVAR(fogPhaseG1,          "r.Fog.PhaseForwardG",            0.72f, 0.0f, 0.95f, "Forward Henyey-Greenstein lobe")
+AE_CVAR(fogPhaseG2,          "r.Fog.PhaseBackG",               -0.18f, -0.9f, 0.0f, "Back-scatter lobe")
+AE_CVAR(fogPhaseBlend,       "r.Fog.PhaseForwardWeight",       0.78f, 0.0f, 1.0f,  "Weight of the forward lobe")
+
+// --- Shadows ---------------------------------------------------------------------------------------
+AE_CVAR(shadowRes,           "r.Shadow.CascadeResolution",     2048.0f, 256.0f, 4096.0f, "Directional cascade size")
+AE_CVAR(shadowDistance,      "r.Shadow.Distance",              220.0f, 20.0f, 1000.0f, "Far end of the last cascade (m)")
+AE_CVAR(shadowSpotRes,       "r.Shadow.SpotResolution",        1024.0f, 128.0f, 2048.0f, "Spot shadow map size")
+AE_CVAR(shadowSpots,         "r.Shadow.MaxSpots",              4.0f, 0.0f, 4.0f,   "Shadow-casting spot lights per frame")
+AE_CVAR(shadowMinTexels,     "r.Shadow.MinTexels",             3.0f, 0.0f, 32.0f,  "Small-instance cull threshold inside shadow views (texels)")
+
+// --- Ambient occlusion and TAA ---------------------------------------------------------------------
+AE_CVAR(probeNearField,      "r.Probe.NearField",              5.0f, 0.0f, 50.0f,  "Closer surfaces weigh less in the ambient probe (m)")
+AE_CVAR(aoEnable,            "r.AO.Enable",                    1.0f, 0.0f, 1.0f,   "Half-resolution horizon-based ambient occlusion")
+AE_CVAR(aoRadius,            "r.AO.Radius",                    1.6f, 0.1f, 10.0f,  "World-space radius (m)")
+AE_CVAR(taaEnable,           "r.TAA.Enable",                   1.0f, 0.0f, 1.0f,   "Temporal anti-aliasing and upscaling")
+AE_CVAR(taaHistory,          "r.TAA.HistoryWeight",            0.93f, 0.0f, 0.98f, "Maximum history weight")
+AE_CVAR(taaClamp,            "r.TAA.VarianceClip",             1.0f, 0.0f, 1.0f,   "Clip history to the neighbourhood variance box")
+AE_CVAR(taaGamma,            "r.TAA.VarianceGamma",            1.1f, 0.5f, 4.0f,   "Half-size of the variance box in standard deviations")
+AE_CVAR(taaJitter,           "r.TAA.Jitter",                   1.0f, 0.0f, 1.0f,   "Sub-pixel projection jitter")
+
+// --- HUD -------------------------------------------------------------------------------------------
+AE_CVAR(hudEnable,           "r.HUD.Enable",                   1.0f, 0.0f, 1.0f,   "Diegetic visor HUD")
+AE_CVAR(hudNits,             "r.HUD.RelativeEV",               -0.3f, -4.0f, 3.0f, "HUD luminance in stops relative to display white, so it tracks adaptation")
+
+// --- Streaming -------------------------------------------------------------------------------------
+AE_CVAR(streamUploadKB,      "r.Stream.UploadKBPerFrame",      2048.0f, 64.0f, 65536.0f, "Instance upload budget per frame")
+AE_CVAR(streamMaxInFlight,   "r.Stream.MaxInFlight",           24.0f, 1.0f, 256.0f, "Concurrent cell generation/IO jobs")
+AE_CVAR(streamHysteresis,    "r.Stream.HysteresisCells",       1.0f, 0.0f, 4.0f,   "Extra cells kept past the load radius before eviction")
